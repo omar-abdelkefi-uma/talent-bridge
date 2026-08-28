@@ -1,0 +1,66 @@
+<div class="fade-in">
+  <div class="section-head">
+    <div>
+      <div class="section-title">{{ t('cover.title') }}</div>
+      <div class="section-sub">{{ t('cover.sub') }}</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Left: Config -->
+    <div class="card">
+      <div class="form-section-title">{{ t('cover.job_info') }}</div>
+      <div class="form-group mb-3">
+        <label>{{ t('cover.job_title') }}</label>
+        <input class="form-control" [(ngModel)]="jobTitle" placeholder="Senior Angular Developer" />
+      </div>
+      <div class="form-group mb-3">
+        <label>{{ t('cover.company_name') }}</label>
+        <input class="form-control" [(ngModel)]="company" placeholder="TechCorp Paris" />
+      </div>
+      <div class="form-group mb-3">
+        <label>{{ t('cover.job_desc') }}</label>
+        <textarea class="form-control" [(ngModel)]="jobDesc" rows="5"
+          placeholder="• 5+ years Angular experience&#10;• Strong TypeScript skills&#10;• Agile team…"></textarea>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>{{ t('cover.tone') }}</label>
+          <select class="form-control" [(ngModel)]="tone">
+            <option *ngFor="let t of tones" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>{{ t('cover.lang') }}</label>
+          <select class="form-control" [(ngModel)]="letterLang">
+            <option value="en">🇬🇧 English</option>
+            <option value="fr">🇫🇷 Français</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block mt-3" (click)="generate()" [disabled]="isGenerating">
+        <span *ngIf="isGenerating" class="spin">⟳</span>
+        {{ isGenerating ? 'Generating…' : t('cover.generate') }}
+      </button>
+    </div>
+
+    <!-- Right: Preview -->
+    <div class="card">
+      <div class="flex justify-between items-center mb-4">
+        <div class="fw-700">{{ t('cover.preview') }}</div>
+        <div class="flex gap-2">
+          <button class="btn btn-ghost btn-sm" (click)="copy()" [disabled]="!letterText">{{ t('btn.copy') }}</button>
+          <button class="btn btn-outline btn-sm" (click)="download()" [disabled]="!letterText">⬇️ Download</button>
+        </div>
+      </div>
+      <div class="letter-preview" [class.empty]="!letterText">
+        {{ letterText || t('cover.placeholder') }}
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-between mt-4">
+    <button class="btn btn-ghost" routerLink="/resume">{{ t('btn.back') }}</button>
+    <button class="btn btn-primary" routerLink="/auto-apply">Next: Auto Apply →</button>
+  </div>
+</div>

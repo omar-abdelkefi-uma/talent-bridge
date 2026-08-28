@@ -1,0 +1,17 @@
+<header class="topbar">
+  <div class="topbar-title">{{ currentTitle }}</div>
+
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" [(ngModel)]="searchQuery" [placeholder]="t('search.placeholder')" class="search-input" />
+  </div>
+
+  <div class="topbar-actions">
+    <div class="notif-btn" (click)="showNotifs = !showNotifs">
+      🔔
+      <span class="notif-dot"></span>
+    </div>
+    <div class="avatar" [title]="fullName">{{ initials }}</div>
+    <button class="btn btn-ghost btn-sm" title="Sign out" (click)="logout()">🚪</button>
+  </div>
+</header>

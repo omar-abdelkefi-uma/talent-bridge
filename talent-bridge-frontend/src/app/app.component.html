@@ -1,0 +1,18 @@
+<ng-container *ngIf="isAuthPage || isErrorPage; else appShell">
+  <router-outlet></router-outlet>
+</ng-container>
+
+<ng-template #appShell>
+  <div class="app-shell">
+    <app-sidebar></app-sidebar>
+    <div class="main-content">
+      <app-topbar></app-topbar>
+      <div class="page-body fade-in">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Global Toast -->
+<div class="toast" [class.visible]="toast.visible">{{ toast.message }}</div>

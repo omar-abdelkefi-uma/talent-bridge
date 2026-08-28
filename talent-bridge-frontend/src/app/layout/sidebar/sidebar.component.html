@@ -1,0 +1,36 @@
+<aside class="sidebar">
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-mark">T</div>
+    <div>
+      <div class="logo-name">TalentBridge</div>
+      <div class="logo-sub">Career Platform</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <ng-container *ngFor="let item of navItems">
+      <div *ngIf="item.section" class="nav-section">{{ t(item.section) }}</div>
+      <div class="nav-item" [class.active]="isActive(item.route)" (click)="navigate(item.route)">
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span>{{ t(item.label) }}</span>
+      </div>
+    </ng-container>
+  </nav>
+
+  <!-- Bottom -->
+  <div class="sidebar-bottom">
+    <div class="lang-row">
+      <button class="lang-btn" [class.active]="lang === 'en'" (click)="setLang('en')">EN</button>
+      <button class="lang-btn" [class.active]="lang === 'fr'" (click)="setLang('fr')">FR</button>
+    </div>
+    <div class="role-badge" [class.recruiter]="role === 'recruiter'">
+      {{ role === 'seeker' ? '🔍 ' + t('role.seeker') : '🏢 ' + t('role.recruiter') }}
+    </div>
+    <div class="role-btns">
+      <button class="btn btn-ghost btn-sm" [class.btn-primary]="role==='seeker'" (click)="switchRole('seeker')">Seeker</button>
+      <button class="btn btn-ghost btn-sm" [class.btn-primary]="role==='recruiter'" (click)="switchRole('recruiter')">Recruiter</button>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,151 @@
+<div class="auth-page">
+
+  <!-- Left Panel -->
+  <div class="auth-panel">
+    <div class="auth-brand">
+      <div class="auth-brand-mark">T</div>
+      <div class="auth-brand-name">TalentBridge</div>
+    </div>
+
+    <!-- Step indicator -->
+    <div class="signup-steps mb-4">
+      <div class="signup-step" [class.active]="step >= 1" [class.done]="step > 1">
+        <div class="ss-circle">{{ step > 1 ? '✓' : '1' }}</div>
+        <span>Your Info</span>
+      </div>
+      <div class="ss-line"></div>
+      <div class="signup-step" [class.active]="step >= 2">
+        <div class="ss-circle">2</div>
+        <span>Account</span>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+      <!-- ── Step 1 ── -->
+      <ng-container *ngIf="step === 1">
+        <div class="auth-heading">Create your account</div>
+        <div class="auth-sub">Join thousands finding jobs faster with AI.</div>
+
+        <button type="button" class="social-btn" (click)="signUpWith('github')">
+          <span>🐙</span> Continue with GitHub
+        </button>
+        <button type="button" class="social-btn" (click)="signUpWith('linkedin')">
+          <span>🔷</span> Continue with LinkedIn
+        </button>
+        <div class="auth-divider">or fill in your details</div>
+
+        <div class="form-row cols-2 mb-0">
+          <div class="form-group mb-3">
+            <label>First Name *</label>
+            <input class="form-control" [class.input-error]="submitted && f['firstName'].errors"
+              formControlName="firstName" placeholder="Marie" />
+            <div class="field-error" *ngIf="submitted && f['firstName'].errors?.['required']">Required.</div>
+          </div>
+          <div class="form-group mb-3">
+            <label>Last Name *</label>
+            <input class="form-control" [class.input-error]="submitted && f['lastName'].errors"
+              formControlName="lastName" placeholder="Dupont" />
+            <div class="field-error" *ngIf="submitted && f['lastName'].errors?.['required']">Required.</div>
+          </div>
+        </div>
+
+        <div class="form-group mb-4">
+          <label>Email address *</label>
+          <input class="form-control" [class.input-error]="submitted && f['email'].errors"
+            type="email" formControlName="email" placeholder="marie@example.com" />
+          <div class="field-error" *ngIf="submitted && f['email'].errors?.['required']">Email is required.</div>
+          <div class="field-error" *ngIf="submitted && f['email'].errors?.['email']">Invalid email.</div>
+        </div>
+
+        <!-- Role picker -->
+        <div class="form-group mb-4">
+          <label>I am a…</label>
+          <div class="role-picker">
+            <div class="role-option" *ngFor="let r of roles"
+              [class.active]="selectedRole === r.value" (click)="selectRole(r.value)">
+              <div class="role-label">{{ r.label }}</div>
+              <div class="role-desc">{{ r.desc }}</div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block btn-lg" (click)="nextStep()">
+          Continue →
+        </button>
+        <div class="auth-footer">Already have an account? <a routerLink="/signin">Sign in</a></div>
+      </ng-container>
+
+      <!-- ── Step 2 ── -->
+      <ng-container *ngIf="step === 2">
+        <div class="auth-heading">Set your password</div>
+        <div class="auth-sub">Choose a strong password to secure your account.</div>
+
+        <div class="form-group mb-3">
+          <label>Password *</label>
+          <div class="password-wrap">
+            <input class="form-control" [class.input-error]="submitted && f['password'].errors"
+              [type]="showPassword ? 'text' : 'password'" formControlName="password"
+              placeholder="Min 8 characters" autocomplete="new-password" />
+            <span class="pw-toggle" (click)="showPassword = !showPassword">{{ showPassword ? '🙈' : '👁️' }}</span>
+          </div>
+          <!-- Strength meter -->
+          <div class="strength-bar mt-2" *ngIf="f['password'].value">
+            <div class="strength-seg" *ngFor="let i of [0,1,2,3]" [ngClass]="segClass(i)"></div>
+          </div>
+          <div class="strength-label" *ngIf="f['password'].value">
+            Strength: <strong>{{ strengthLabel }}</strong>
+          </div>
+          <div class="field-error" *ngIf="submitted && f['password'].errors?.['required']">Password is required.</div>
+          <div class="field-error" *ngIf="submitted && f['password'].errors?.['minlength']">Min 8 characters.</div>
+        </div>
+
+        <div class="form-group mb-4">
+          <label>Confirm Password *</label>
+          <div class="password-wrap">
+            <input class="form-control" [class.input-error]="submitted && (f['confirmPassword'].errors || form.errors?.['mismatch'])"
+              [type]="showConfirm ? 'text' : 'password'" formControlName="confirmPassword"
+              placeholder="Repeat your password" autocomplete="new-password" />
+            <span class="pw-toggle" (click)="showConfirm = !showConfirm">{{ showConfirm ? '🙈' : '👁️' }}</span>
+          </div>
+          <div class="field-error" *ngIf="submitted && form.errors?.['mismatch']">Passwords do not match.</div>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="terms" formControlName="terms" />
+          <label for="terms">I agree to the <a class="text-accent">Terms of Service</a> and <a class="text-accent">Privacy Policy</a></label>
+        </div>
+        <div class="field-error mb-3" *ngIf="submitted && f['terms'].errors?.['required']">You must accept the terms.</div>
+        <div class="field-error mb-3" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <div class="flex gap-2">
+          <button type="button" class="btn btn-ghost" (click)="step=1;submitted=false">← Back</button>
+          <button type="submit" class="btn btn-primary flex-1 btn-lg" [disabled]="isLoading">
+            <span *ngIf="isLoading" class="spin">⟳</span>
+            {{ isLoading ? 'Creating account…' : '🎉 Create Account' }}
+          </button>
+        </div>
+      </ng-container>
+    </form>
+  </div>
+
+  <!-- Right Hero -->
+  <div class="auth-hero">
+    <div class="hero-tag">🚀 Join 12,000+ professionals</div>
+    <div class="hero-title">Your career, on autopilot</div>
+    <div class="hero-sub">Build your AI-powered profile once. Let TalentBridge find companies, personalize your cover letters, and apply — automatically.</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-val">12k+</div><div class="hero-stat-label">Members</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">48h</div><div class="hero-stat-label">Avg. to Interview</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">Free</div><div class="hero-stat-label">To Get Started</div></div>
+    </div>
+    <div class="hero-testimonial">
+      <div class="hero-testimonial-text">"I created my profile on Monday and had 3 interviews scheduled by Wednesday. The n8n automation is a game-changer."</div>
+      <div class="hero-testimonial-author">
+        <div class="hero-av">LR</div>
+        <div><div class="hero-av-name">Léa Rousseau</div><div class="hero-av-role">Now Tech Lead · BNP Paribas</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>

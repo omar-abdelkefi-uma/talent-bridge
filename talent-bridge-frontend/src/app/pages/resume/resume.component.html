@@ -1,0 +1,239 @@
+<div class="fade-in" [formGroup]="form">
+  <!-- Header -->
+  <div class="section-head">
+    <div>
+      <div class="section-title">{{ t('resume.title') }}</div>
+      <div class="section-sub">{{ t('resume.sub') }}</div>
+    </div>
+    <div class="flex gap-2">
+      <button class="btn btn-ghost" (click)="showPreview = true">{{ t('resume.preview') }}</button>
+      <button class="btn btn-primary" (click)="save()">{{ t('resume.save') }}</button>
+    </div>
+  </div>
+
+  <!-- Wizard Steps -->
+  <div class="wizard-steps">
+    <div class="wstep" *ngFor="let s of [
+      {n:1,label:'ws.personal'},{n:2,label:'ws.experience'},{n:3,label:'ws.education'},
+      {n:4,label:'ws.skills'},{n:5,label:'ws.extras'}]" [ngClass]="stepStatus(s.n)" (click)="activeStep=s.n">
+      <div class="wstep-circle">{{ stepStatus(s.n)==='done' ? '✓' : s.n }}</div>
+      <div class="wstep-label">{{ t(s.label) }}</div>
+    </div>
+  </div>
+
+  <!-- ── STEP 1: Personal ── -->
+  <div *ngIf="activeStep === 1">
+    <div class="card mb-4">
+      <div class="form-section-title">{{ t('form.personal') }}</div>
+      <div class="form-row cols-2">
+        <div class="form-group"><label>{{ t('form.firstname') }}</label>
+          <input class="form-control" formControlName="firstName" placeholder="Marie" /></div>
+        <div class="form-group"><label>{{ t('form.lastname') }}</label>
+          <input class="form-control" formControlName="lastName" placeholder="Dupont" /></div>
+      </div>
+      <div class="form-row cols-3">
+        <div class="form-group"><label>{{ t('form.email') }}</label>
+          <input class="form-control" type="email" formControlName="email" placeholder="marie@example.com" /></div>
+        <div class="form-group"><label>{{ t('form.phone') }}</label>
+          <input class="form-control" formControlName="phone" placeholder="+33 6 12 34 56 78" /></div>
+        <div class="form-group"><label>{{ t('form.location') }}</label>
+          <input class="form-control" formControlName="location" placeholder="Paris, France" /></div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group"><label>{{ t('form.linkedin') }}</label>
+          <input class="form-control" formControlName="linkedin" placeholder="linkedin.com/in/marie" /></div>
+        <div class="form-group"><label>{{ t('form.portfolio') }}</label>
+          <input class="form-control" formControlName="portfolio" placeholder="github.com/marie" /></div>
+      </div>
+      <div class="form-group">
+        <label>{{ t('form.summary') }}</label>
+        <textarea class="form-control" formControlName="summary" rows="4"
+          placeholder="Passionate software engineer with 5+ years experience…"></textarea>
+      </div>
+    </div>
+    <div class="flex justify-end">
+      <button class="btn btn-primary" (click)="activeStep=2">{{ t('btn.next') }}</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 2: Experience ── -->
+  <div *ngIf="activeStep === 2">
+    <div class="card mb-4">
+      <div class="flex justify-between items-center mb-4">
+        <div class="form-section-title">{{ t('form.experience') }}</div>
+        <button class="btn btn-outline btn-sm" (click)="addExp()">{{ t('form.add_exp') }}</button>
+      </div>
+      <div formArrayName="experiences">
+        <div *ngFor="let exp of experiences.controls; let i=index" [formGroupName]="i" class="exp-card mb-3">
+          <div class="form-row cols-2">
+            <div class="form-group"><label>Job Title</label>
+              <input class="form-control" formControlName="jobTitle" placeholder="Software Engineer" /></div>
+            <div class="form-group"><label>Company</label>
+              <input class="form-control" formControlName="company" placeholder="Google" /></div>
+          </div>
+          <div class="form-row cols-3">
+            <div class="form-group"><label>Start Date</label>
+              <input class="form-control" type="date" formControlName="startDate" /></div>
+            <div class="form-group"><label>End Date</label>
+              <input class="form-control" type="date" formControlName="endDate" /></div>
+            <div class="form-group"><label>Location</label>
+              <input class="form-control" formControlName="location" placeholder="Remote / Paris" /></div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea class="form-control" formControlName="description" rows="3"
+              placeholder="• Led development of…&#10;• Reduced load time by…"></textarea>
+          </div>
+          <div class="flex justify-end mt-2" *ngIf="experiences.length > 1">
+            <button class="btn btn-danger btn-sm" (click)="removeExp(i)">🗑 Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-between">
+      <button class="btn btn-ghost" (click)="activeStep=1">{{ t('btn.back') }}</button>
+      <button class="btn btn-primary" (click)="activeStep=3">{{ t('btn.next') }}</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 3: Education ── -->
+  <div *ngIf="activeStep === 3">
+    <div class="card mb-4">
+      <div class="flex justify-between items-center mb-4">
+        <div class="form-section-title">{{ t('form.education') }}</div>
+        <button class="btn btn-outline btn-sm" (click)="addEdu()">{{ t('form.add_edu') }}</button>
+      </div>
+      <div formArrayName="education">
+        <div *ngFor="let edu of education.controls; let i=index" [formGroupName]="i" class="edu-card mb-3">
+          <div class="form-row cols-3">
+            <div class="form-group"><label>{{ t('form.degree') }}</label>
+              <input class="form-control" formControlName="degree" placeholder="Master's in Computer Science" /></div>
+            <div class="form-group"><label>{{ t('form.school') }}</label>
+              <input class="form-control" formControlName="school" placeholder="Université Paris-Saclay" /></div>
+            <div class="form-group"><label>{{ t('form.grad_year') }}</label>
+              <input class="form-control" type="number" formControlName="graduationYear" placeholder="2022" /></div>
+          </div>
+          <div class="flex justify-end" *ngIf="education.length > 1">
+            <button class="btn btn-danger btn-sm" (click)="removeEdu(i)">🗑 Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-between">
+      <button class="btn btn-ghost" (click)="activeStep=2">{{ t('btn.back') }}</button>
+      <button class="btn btn-primary" (click)="activeStep=4">{{ t('btn.next') }}</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 4: Skills ── -->
+  <div *ngIf="activeStep === 4">
+    <div class="card mb-4">
+      <div class="form-section-title">{{ t('form.skills') }}</div>
+      <div class="form-group mb-4">
+        <label>{{ t('form.tech_skills') }}</label>
+        <div class="tags-wrap">
+          <span class="tag" *ngFor="let s of techSkills; let i=index">
+            {{ s }} <span class="tag-remove" (click)="removeTag('tech', i)">✕</span>
+          </span>
+          <input class="tag-input" [(ngModel)]="tagInputs['tech']" [ngModelOptions]="{standalone:true}"
+            placeholder="Type skill + Enter…" (keydown)="addTag('tech', $event)" />
+        </div>
+        <div class="input-hint">Press Enter to add a skill</div>
+      </div>
+      <div class="form-group mb-4">
+        <label>{{ t('form.soft_skills') }}</label>
+        <div class="tags-wrap">
+          <span class="tag" *ngFor="let s of softSkills; let i=index">
+            {{ s }} <span class="tag-remove" (click)="removeTag('soft', i)">✕</span>
+          </span>
+          <input class="tag-input" [(ngModel)]="tagInputs['soft']" [ngModelOptions]="{standalone:true}"
+            placeholder="Type skill + Enter…" (keydown)="addTag('soft', $event)" />
+        </div>
+      </div>
+      <div class="form-group mb-4">
+        <label>{{ t('form.languages') }}</label>
+        <div class="tags-wrap">
+          <span class="tag" *ngFor="let s of languages; let i=index">
+            {{ s }} <span class="tag-remove" (click)="removeTag('lang', i)">✕</span>
+          </span>
+          <input class="tag-input" [(ngModel)]="tagInputs['lang']" [ngModelOptions]="{standalone:true}"
+            placeholder="French (C2)…" (keydown)="addTag('lang', $event)" />
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>{{ t('form.domain') }}</label>
+          <select class="form-control" formControlName="domain">
+            <option *ngFor="let d of domains" [value]="d">{{ d }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>{{ t('form.seniority') }}</label>
+          <select class="form-control" formControlName="seniority">
+            <option *ngFor="let s of seniorities" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-between">
+      <button class="btn btn-ghost" (click)="activeStep=3">{{ t('btn.back') }}</button>
+      <button class="btn btn-primary" (click)="activeStep=5">{{ t('btn.next') }}</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 5: Extras ── -->
+  <div *ngIf="activeStep === 5">
+    <div class="card mb-4">
+      <div class="form-section-title">{{ t('form.extras') }}</div>
+      <div class="form-group mb-4">
+        <label>{{ t('form.certifications') }}</label>
+        <div class="tags-wrap">
+          <span class="tag" *ngFor="let s of certifications; let i=index">
+            {{ s }} <span class="tag-remove" (click)="removeTag('cert', i)">✕</span>
+          </span>
+          <input class="tag-input" [(ngModel)]="tagInputs['cert']" [ngModelOptions]="{standalone:true}"
+            placeholder="AWS Certified, PMP…" (keydown)="addTag('cert', $event)" />
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>{{ t('form.availability') }}</label>
+          <select class="form-control" formControlName="availability">
+            <option *ngFor="let a of availabilities" [value]="a">{{ a }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>{{ t('form.hobbies') }}</label>
+          <input class="form-control" formControlName="hobbies" placeholder="Open source, Photography, Chess…" />
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-between">
+      <button class="btn btn-ghost" (click)="activeStep=4">{{ t('btn.back') }}</button>
+      <div class="flex gap-2">
+        <button class="btn btn-outline" (click)="save()">{{ t('resume.save') }}</button>
+        <button class="btn btn-primary" (click)="saveAndNext()">Next: Cover Letter →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Preview Modal -->
+<div class="modal-overlay" [class.open]="showPreview" (click)="showPreview=false">
+  <div class="modal-box fade-in" (click)="$event.stopPropagation()">
+    <div class="modal-title">📄 Resume Preview</div>
+    <div class="modal-sub">{{ previewData.name }} — {{ previewData.domain }}</div>
+    <div class="preview-content">
+      <div class="preview-name">{{ previewData.name }}</div>
+      <div class="preview-meta">{{ previewData.email }} · {{ previewData.domain }}</div>
+      <div class="preview-summary" *ngIf="previewData.summary">{{ previewData.summary }}</div>
+      <div *ngIf="previewData.skills">
+        <strong>Technical Skills:</strong> {{ previewData.skills }}
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" (click)="showPreview=false">{{ t('btn.cancel') }}</button>
+      <button class="btn btn-primary" (click)="saveAndNext()">Proceed to Cover Letter →</button>
+    </div>
+  </div>
+</div>

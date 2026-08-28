@@ -1,0 +1,41 @@
+<div class="error-page">
+  <div class="error-illustration">⚙️</div>
+  <div class="error-code">500</div>
+  <div class="error-title">Internal Server Error</div>
+  <div class="error-sub">
+    Something went wrong on our end. Our team has been notified and is
+    working to fix the issue. Please try again in a moment.
+  </div>
+  <div class="error-actions">
+    <button class="btn btn-primary btn-lg" (click)="retry()" [disabled]="isRetrying">
+      <span *ngIf="isRetrying" class="spin">⟳</span>
+      {{ isRetrying ? 'Retrying…' : '🔄 Try Again' }}
+    </button>
+    <button class="btn btn-ghost btn-lg" (click)="go('/dashboard')">🏠 Go Home</button>
+  </div>
+
+  <!-- Status -->
+  <div class="status-card">
+    <div class="status-title">System Status</div>
+    <div class="status-row">
+      <span class="status-dot green"></span>
+      <span class="status-label">API Gateway</span>
+      <span class="status-val">Operational</span>
+    </div>
+    <div class="status-row">
+      <span class="status-dot yellow"></span>
+      <span class="status-label">n8n Automation</span>
+      <span class="status-val">Degraded</span>
+    </div>
+    <div class="status-row">
+      <span class="status-dot red"></span>
+      <span class="status-label">AI Generation</span>
+      <span class="status-val">Incident</span>
+    </div>
+    <div class="status-row">
+      <span class="status-dot green"></span>
+      <span class="status-label">Job Feed</span>
+      <span class="status-val">Operational</span>
+    </div>
+  </div>
+</div>

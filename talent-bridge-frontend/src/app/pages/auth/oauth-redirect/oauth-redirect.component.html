@@ -1,0 +1,9 @@
+<div class="oauth-redirect-page">
+  <ng-container *ngIf="!errorMessage; else errorTpl">
+    <div class="spin">⟳</div>
+    <div>Signing you in…</div>
+  </ng-container>
+  <ng-template #errorTpl>
+    <div>{{ errorMessage }}</div>
+  </ng-template>
+</div>

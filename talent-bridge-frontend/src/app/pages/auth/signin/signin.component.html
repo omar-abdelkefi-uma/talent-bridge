@@ -1,0 +1,87 @@
+<div class="auth-page">
+
+  <!-- Left Panel -->
+  <div class="auth-panel">
+    <div class="auth-brand">
+      <div class="auth-brand-mark">T</div>
+      <div class="auth-brand-name">TalentBridge</div>
+    </div>
+
+    <div class="auth-heading">Welcome back 👋</div>
+    <div class="auth-sub">Sign in to continue your job search journey.</div>
+
+    <!-- Social -->
+    <button class="social-btn" (click)="signInWith('github')">
+      <span>🐙</span> Continue with GitHub
+    </button>
+    <button class="social-btn" (click)="signInWith('linkedin')">
+      <span>🔷</span> Continue with LinkedIn
+    </button>
+
+    <div class="auth-divider">or sign in with email</div>
+
+    <div class="field-error mb-2" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-group mb-3">
+        <label>Email address</label>
+        <input class="form-control" [class.input-error]="submitted && f['email'].errors"
+          type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+        <div class="field-error" *ngIf="submitted && f['email'].errors?.['required']">Email is required.</div>
+        <div class="field-error" *ngIf="submitted && f['email'].errors?.['email']">Please enter a valid email.</div>
+      </div>
+
+      <div class="form-group mb-2">
+        <div class="flex justify-between items-center mb-1">
+          <label>Password</label>
+          <a class="text-sm text-accent" routerLink="/forgot-password">Forgot password?</a>
+        </div>
+        <div class="password-wrap">
+          <input class="form-control" [class.input-error]="submitted && f['password'].errors"
+            [type]="showPassword ? 'text' : 'password'" formControlName="password"
+            placeholder="Enter your password" autocomplete="current-password" />
+          <span class="pw-toggle" (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </span>
+        </div>
+        <div class="field-error" *ngIf="submitted && f['password'].errors?.['required']">Password is required.</div>
+        <div class="field-error" *ngIf="submitted && f['password'].errors?.['minlength']">Min 6 characters.</div>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="remember" formControlName="rememberMe" />
+        <label for="remember">Remember me for 30 days</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" [disabled]="isLoading">
+        <span *ngIf="isLoading" class="spin">⟳</span>
+        {{ isLoading ? 'Signing in…' : 'Sign In' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Don't have an account? <a routerLink="/signup">Create one free</a>
+    </div>
+  </div>
+
+  <!-- Right Hero -->
+  <div class="auth-hero">
+    <div class="hero-tag">✨ AI-Powered Job Search</div>
+    <div class="hero-title">Land your dream job faster with AI</div>
+    <div class="hero-sub">TalentBridge automates your entire job search — from crafting the perfect CV to sending personalized applications via n8n.</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-val">24k+</div><div class="hero-stat-label">Jobs Filled</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">3x</div><div class="hero-stat-label">More Callbacks</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">92%</div><div class="hero-stat-label">Satisfaction</div></div>
+    </div>
+    <div class="hero-testimonial">
+      <div class="hero-testimonial-text">"TalentBridge sent 30 applications in 2 days while I slept. Got 4 interviews the next week!"</div>
+      <div class="hero-testimonial-author">
+        <div class="hero-av">KB</div>
+        <div><div class="hero-av-name">Karim Benali</div><div class="hero-av-role">UX Designer · Hired at Thales</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>

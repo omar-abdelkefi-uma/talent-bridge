@@ -1,0 +1,108 @@
+<div class="fade-in">
+  <div class="section-head">
+    <div>
+      <div class="section-title">{{ t('apply.title') }}</div>
+      <div class="section-sub">{{ t('apply.sub') }}</div>
+    </div>
+    <span class="badge badge-green">● Connected to n8n</span>
+  </div>
+
+  <div class="grid-2">
+    <!-- Config -->
+    <div class="card">
+      <div class="form-section-title">{{ t('apply.config') }}</div>
+
+      <div class="form-group mb-3">
+        <label>{{ t('apply.keywords') }}</label>
+        <div class="tags-wrap">
+          <span class="tag" *ngFor="let k of keywords; let i=index">
+            {{ k }} <span class="tag-remove" (click)="removeKw(i)">✕</span>
+          </span>
+          <input class="tag-input" [(ngModel)]="kwInput" placeholder="Add keyword + Enter" (keydown)="addKw($event)" />
+        </div>
+      </div>
+
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>{{ t('apply.location_pref') }}</label>
+          <div class="tags-wrap">
+            <span class="tag" *ngFor="let l of locations; let i=index">
+              {{ l }} <span class="tag-remove" (click)="removeLoc(i)">✕</span>
+            </span>
+            <input class="tag-input" [(ngModel)]="locInput" placeholder="City or Remote" (keydown)="addLoc($event)" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>{{ t('apply.job_type') }}</label>
+          <select class="form-control" [(ngModel)]="jobType">
+            <option *ngFor="let j of jobTypes" [value]="j">{{ j }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>{{ t('apply.salary') }}</label>
+          <input class="form-control" [(ngModel)]="salary" placeholder="55000" type="number" />
+        </div>
+        <div class="form-group">
+          <label>{{ t('apply.max_apps') }}</label>
+          <input class="form-control" [(ngModel)]="maxApps" type="number" min="1" max="50" />
+        </div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label>{{ t('apply.platforms') }}</label>
+        <div class="platforms-grid">
+          <label class="platform-check" *ngFor="let p of platforms">
+            <input type="checkbox" [(ngModel)]="p.checked" /> {{ p.name }}
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group mb-4">
+        <label>{{ t('apply.n8n_webhook') }}</label>
+        <input class="form-control" [(ngModel)]="webhookUrl" placeholder="https://your-n8n.cloud/webhook/job-search" />
+        <div class="input-hint">{{ t('apply.webhook_hint') }}</div>
+      </div>
+
+      <button class="btn btn-primary btn-block" (click)="launch()" [disabled]="isRunning">
+        <span *ngIf="isRunning" class="spin">⟳</span>
+        {{ isRunning ? 'Running…' : t('apply.launch') }}
+      </button>
+    </div>
+
+    <!-- Right column -->
+    <div>
+      <!-- Pipeline -->
+      <div class="card mb-4">
+        <div class="fw-700 mb-4" style="font-size:15px">{{ t('apply.pipeline') }}</div>
+        <div class="pipeline-step" *ngFor="let s of pipeSteps">
+          <div class="step-icon" [ngClass]="s.cls">
+            <span [class.spin]="s.cls==='step-running'">{{ s.icon }}</span>
+          </div>
+          <div>
+            <div class="step-label">{{ s.label }}</div>
+            <div class="step-sub">{{ s.sub }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="card">
+        <div class="fw-700 mb-4" style="font-size:15px">{{ t('apply.results') }}</div>
+        <div class="result-row" *ngFor="let r of results">
+          <div>
+            <div class="fw-600 text-sm">{{ r.company }}</div>
+            <div class="text-muted text-xs mt-1">{{ r.title }}</div>
+          </div>
+          <span class="badge" [ngClass]="r.badge">{{ r.status }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-between mt-4">
+    <button class="btn btn-ghost" routerLink="/cover-letter">{{ t('btn.back') }}</button>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+<div class="fade-in">
+  <div class="section-head mb-4">
+    <div>
+      <div class="section-title">{{ t('msg.title') }}
+        <span class="badge badge-red ml-2" *ngIf="totalUnread()">{{ totalUnread() }}</span>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-sm" (click)="showNewMsg=true">{{ t('msg.new') }}</button>
+  </div>
+
+  <div class="messages-layout">
+    <!-- Contact List -->
+    <div class="contacts-panel">
+      <div class="contact-search">
+        <input class="form-control" [(ngModel)]="searchQuery" placeholder="Search…" />
+      </div>
+      <div class="contact-item" *ngFor="let c of filteredContacts"
+        [class.active]="c.id === activeContact.id" (click)="select(c)">
+        <div class="contact-av" [style.background]="c.color">{{ c.avatar }}</div>
+        <div class="contact-info">
+          <div class="contact-name">{{ c.name }}</div>
+          <div class="contact-preview">{{ c.messages[c.messages.length - 1].text }}</div>
+        </div>
+        <span class="unread-badge" *ngIf="c.unread">{{ c.unread }}</span>
+      </div>
+    </div>
+
+    <!-- Chat -->
+    <div class="chat-panel">
+      <div class="chat-topbar">
+        <div class="contact-av sm" [style.background]="activeContact.color">{{ activeContact.avatar }}</div>
+        <div>
+          <div class="fw-600" style="font-size:14px">{{ activeContact.name }}</div>
+          <div class="text-muted text-xs">{{ activeContact.title }}</div>
+        </div>
+        <div class="flex gap-2" style="margin-left:auto">
+          <button class="btn btn-ghost btn-sm">📞</button>
+          <button class="btn btn-ghost btn-sm">📹</button>
+        </div>
+      </div>
+
+      <div class="chat-messages">
+        <div *ngFor="let m of activeContact.messages" class="bubble-wrap" [class.me]="m.fromMe">
+          <div class="bubble" [class.me]="m.fromMe" [class.them]="!m.fromMe">{{ m.text }}</div>
+          <div class="bubble-time" *ngIf="m.time">{{ m.time }}</div>
+        </div>
+        <div #msgEnd></div>
+      </div>
+
+      <div class="chat-input-row">
+        <button class="btn btn-ghost btn-sm">📎</button>
+        <input class="form-control" [(ngModel)]="messageInput"
+          placeholder="{{ t('msg.type') }}" (keydown)="send($event)" />
+        <button class="btn btn-primary btn-sm" (click)="send()">{{ t('msg.send') }}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New Message Modal -->
+<div class="modal-overlay" [class.open]="showNewMsg" (click)="showNewMsg=false">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-title">New Message</div>
+    <div class="modal-sub">Start a conversation with a recruiter or job seeker.</div>
+    <div class="form-group mb-3">
+      <label>To</label>
+      <input class="form-control" [(ngModel)]="newMsgTo" placeholder="Name or email…" />
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea class="form-control" [(ngModel)]="newMsgBody" rows="4"
+        placeholder="Hello, I came across your profile and…"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" (click)="showNewMsg=false">{{ t('btn.cancel') }}</button>
+      <button class="btn btn-primary" (click)="sendNew()">{{ t('btn.send') }}</button>
+    </div>
+  </div>
+</div>

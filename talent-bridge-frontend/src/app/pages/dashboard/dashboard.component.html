@@ -1,0 +1,68 @@
+<div class="fade-in">
+  <!-- Header -->
+  <div class="section-head">
+    <div>
+      <div class="section-title">{{ t('dash.hello') }}</div>
+      <div class="section-sub">{{ t('dash.sub') }}</div>
+    </div>
+    <button class="btn btn-primary" (click)="goTo('/resume')">{{ t('dash.edit_resume') }}</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid-4 mb-4">
+    <div class="stat-card" *ngFor="let s of stats">
+      <div class="stat-icon">{{ s.icon }}</div>
+      <div class="stat-value">{{ s.value !== null ? s.value : s.percent + '%' }}</div>
+      <div class="stat-label">{{ t(s.label) }}</div>
+      <div *ngIf="s.delta" class="stat-delta">{{ s.delta }}</div>
+      <div *ngIf="s.percent" class="progress-bar mt-2">
+        <div class="progress-fill" [style.width.%]="s.percent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="grid-2">
+    <!-- Recent Applications -->
+    <div class="card">
+      <div class="fw-700 mb-4" style="font-size:15px">{{ t('dash.recent_apps') }}</div>
+      <div class="app-row" *ngFor="let app of recentApps">
+        <div>
+          <div class="fw-600 text-sm">{{ app.company }}</div>
+          <div class="text-muted text-xs mt-1">{{ app.title }}</div>
+        </div>
+        <span class="badge" [ngClass]="app.badge">{{ app.status }}</span>
+      </div>
+    </div>
+
+    <div>
+      <!-- Pipeline Mini -->
+      <div class="card mb-4">
+        <div class="fw-700 mb-4" style="font-size:15px">{{ t('dash.pipeline') }}</div>
+        <div class="pipeline-step" *ngFor="let s of pipeSteps">
+          <div class="step-icon" [ngClass]="s.cls">
+            <span [class.spin]="s.cls === 'step-running'">{{ s.icon }}</span>
+          </div>
+          <div>
+            <div class="step-label">{{ s.label }}</div>
+            <div class="step-sub">{{ s.sub }}</div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm btn-block mt-3" (click)="goTo('/auto-apply')">View Full Pipeline →</button>
+      </div>
+
+      <!-- Suggested Jobs -->
+      <div class="card">
+        <div class="fw-700 mb-4" style="font-size:15px">{{ t('dash.suggested') }}</div>
+        <div class="job-mini" *ngFor="let j of suggestedJobs" (click)="goTo('/jobs')">
+          <div class="job-mini-icon">{{ j.icon }}</div>
+          <div class="flex-1">
+            <div class="fw-600 text-sm">{{ j.title }}</div>
+            <div class="text-muted text-xs mt-1">{{ j.company }} · {{ j.location }}</div>
+          </div>
+          <span class="badge badge-blue">{{ j.salary }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

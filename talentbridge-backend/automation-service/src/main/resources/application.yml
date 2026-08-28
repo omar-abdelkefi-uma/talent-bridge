@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: automation-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: false
+      retry:
+        max-attempts: 6
+        initial-interval: 2000
+
+server:
+  port: 8084
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:c2VjcmV0LWtleS1mb3ItdGFsZW50YnJpZGdlLWRldi1lbnZpcm9ubWVudC1jaGFuZ2UtbWU=}
+
+n8n:
+  base-url: ${N8N_BASE_URL:http://localhost:5678}
+  webhook:
+    inbound-secret: ${N8N_WEBHOOK_SECRET:changeme}
+  auto-apply:
+    trigger-path: ${N8N_AUTO_APPLY_WEBHOOK:/webhook/auto-apply}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}

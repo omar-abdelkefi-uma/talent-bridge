@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: notification-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: false
+      retry:
+        max-attempts: 6
+        initial-interval: 2000
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+
+server:
+  port: 8085
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:c2VjcmV0LWtleS1mb3ItdGFsZW50YnJpZGdlLWRldi1lbnZpcm9ubWVudC1jaGFuZ2UtbWU=}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}

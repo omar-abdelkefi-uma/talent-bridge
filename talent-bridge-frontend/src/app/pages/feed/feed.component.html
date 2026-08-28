@@ -1,0 +1,90 @@
+<div class="fade-in">
+  <div class="section-head">
+    <div>
+      <div class="section-title">{{ t('feed.title') }}</div>
+      <div class="section-sub">{{ t('feed.sub') }}</div>
+    </div>
+    <div class="flex gap-2">
+      <button class="btn btn-sm" [class.btn-primary]="filter==='all'" [class.btn-ghost]="filter!=='all'" (click)="filter='all'">{{ t('feed.all') }}</button>
+      <button class="btn btn-sm" [class.btn-primary]="filter==='opportunity'" [class.btn-ghost]="filter!=='opportunity'" (click)="filter='opportunity'">{{ t('feed.opps') }}</button>
+      <button class="btn btn-sm" [class.btn-primary]="filter==='tip'" [class.btn-ghost]="filter!=='tip'" (click)="filter='tip'">{{ t('feed.tips') }}</button>
+    </div>
+  </div>
+
+  <div class="feed-layout">
+    <!-- Main Feed -->
+    <div>
+      <!-- Compose -->
+      <div class="card compose-card mb-4">
+        <div class="flex gap-3 items-start">
+          <div class="mini-avatar">ME</div>
+          <textarea class="compose-input" [(ngModel)]="composeText" rows="2"
+            placeholder="{{ t('feed.compose_placeholder') }}"></textarea>
+        </div>
+        <div class="compose-actions">
+          <select class="form-control" style="width:auto;padding:6px 10px;font-size:12px" [(ngModel)]="postType">
+            <option value="general">📝 General</option>
+            <option value="opportunity">💼 Opportunity</option>
+            <option value="tip">💡 Tip</option>
+          </select>
+          <button class="btn btn-primary btn-sm" (click)="publish()">{{ t('feed.publish') }}</button>
+        </div>
+      </div>
+
+      <!-- Posts -->
+      <div class="post-card card card-hover mb-3" *ngFor="let p of filtered">
+        <div class="post-header">
+          <div class="post-avatar" [style.background]="p.color">{{ p.avatar }}</div>
+          <div class="flex-1">
+            <div class="fw-600" style="font-size:14px">{{ p.author }}</div>
+            <div class="text-muted text-xs">{{ p.role }} · {{ p.timeAgo }} ago</div>
+          </div>
+          <span class="badge" [ngClass]="badgeClass(p.type)">{{ badgeLabel(p.type) }}</span>
+        </div>
+        <div class="post-body">{{ p.body }}</div>
+        <div class="post-actions">
+          <button class="action-btn" [class.liked]="p.liked" (click)="toggleLike(p)">
+            {{ p.liked ? '❤️' : '🤍' }} {{ p.likes }}
+          </button>
+          <button class="action-btn">💬 {{ p.comments }}</button>
+          <button class="action-btn">🔗 Share</button>
+          <button class="action-btn" routerLink="/messages">📩 Message</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="feed-sidebar">
+      <div class="card mb-4">
+        <div class="fw-700 mb-3 text-sm">{{ t('feed.trending') }}</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge badge-blue" *ngFor="let tag of trending">{{ tag }}</span>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="fw-700 mb-3 text-sm">{{ t('feed.people') }}</div>
+        <div class="person-row" *ngFor="let p of people">
+          <div class="person-av" [style.background]="p.color">{{ p.av }}</div>
+          <div class="flex-1">
+            <div class="fw-600 text-sm">{{ p.name }}</div>
+            <div class="text-muted text-xs">{{ p.title }}</div>
+          </div>
+          <button class="btn btn-outline btn-sm">+</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="fw-700 mb-3 text-sm">{{ t('feed.recruiters') }}</div>
+        <div class="person-row" *ngFor="let r of recruiters">
+          <div class="person-av" [style.background]="r.color">{{ r.av }}</div>
+          <div class="flex-1">
+            <div class="fw-600 text-sm">{{ r.name }}</div>
+            <div class="text-muted text-xs">{{ r.company }}</div>
+          </div>
+          <button class="btn btn-primary btn-sm" routerLink="/messages">DM</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

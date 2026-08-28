@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: job-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: false
+      retry:
+        max-attempts: 6
+        initial-interval: 2000
+
+server:
+  port: 8083
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:c2VjcmV0LWtleS1mb3ItdGFsZW50YnJpZGdlLWRldi1lbnZpcm9ubWVudC1jaGFuZ2UtbWU=}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka}

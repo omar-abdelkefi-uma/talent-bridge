@@ -1,0 +1,91 @@
+server:
+  port: 8080
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # CORS is handled by SecurityConfig's .cors(...) below (reads cors.allowed-origins
+          # above) instead of Gateway's own globalcors - running both adds two
+          # Access-Control-Allow-Origin headers to the same response, which browsers reject.
+          routes:
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/auth/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: authServiceCB
+                    fallbackUri: forward:/fallback/auth
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/api/users/**,/api/resumes/**,/api/cover-letters/**
+              filters:
+                - StripPrefix=0
+                - name: CircuitBreaker
+                  args:
+                    name: userServiceCB
+                    fallbackUri: forward:/fallback/user
+            - id: job-service
+              uri: lb://job-service
+              predicates:
+                - Path=/api/jobs/**,/api/applications/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: jobServiceCB
+                    fallbackUri: forward:/fallback/job
+            - id: automation-service
+              uri: lb://automation-service
+              predicates:
+                - Path=/api/automation/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: automationServiceCB
+                    fallbackUri: forward:/fallback/automation
+            - id: notification-service
+              uri: lb://notification-service
+              predicates:
+                - Path=/api/notifications/**,/api/messages/**,/api/feed/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: notificationServiceCB
+                    fallbackUri: forward:/fallback/notification
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowSize: 20
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 5
+        registerHealthIndicator: true
+  timelimiter:
+    configs:
+      default:
+        timeoutDuration: 5s
+
+# Public (no-JWT) route prefixes enforced at the gateway edge. This is path-only, not
+# method-aware, so /api/jobs must stay here even though only its GET is meant to be public -
+# job-service's own SecurityConfig still requires a valid JWT for POST/PUT/DELETE, so those
+# still 401 one layer down instead of at the gateway.
+security:
+  public-paths:
+    - /api/auth/register
+    - /api/auth/login
+    - /api/auth/refresh
+    - /api/auth/oauth2
+    - /oauth2
+    - /login/oauth2
+    - /fallback
+    - /actuator/health
+    - /api/jobs

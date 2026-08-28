@@ -1,0 +1,64 @@
+<div class="fade-in">
+  <div class="section-head">
+    <div>
+      <div class="section-title">{{ t('jobs.title') }}</div>
+      <div class="section-sub">{{ t('jobs.sub') }}</div>
+    </div>
+    <span class="badge badge-blue">{{ filtered.length }} offers</span>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-row mb-4">
+    <div class="search-wrap">
+      <span>🔍</span>
+      <input class="filter-input" [(ngModel)]="searchQuery" (ngModelChange)="onSearchInput()" placeholder="Job title, keyword, company…" />
+    </div>
+    <select class="form-control filter-select" [(ngModel)]="filterType">
+      <option value="">All Types</option>
+      <option>Full-time</option>
+      <option>CDI</option>
+      <option>Freelance</option>
+      <option>Internship</option>
+    </select>
+    <select class="form-control filter-select" [(ngModel)]="filterLoc">
+      <option value="">All Locations</option>
+      <option>Paris</option>
+      <option>Remote</option>
+      <option>La Défense</option>
+      <option>Vélizy</option>
+    </select>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!loading && filtered.length === 0">
+    <div class="empty-icon">🔍</div>
+    <div class="fw-700">No results found</div>
+    <div class="text-muted text-sm mt-2">Try adjusting your filters</div>
+  </div>
+
+  <!-- Job Cards -->
+  <div class="job-card card card-hover mb-3" *ngFor="let j of filtered">
+    <div class="job-icon">{{ j.icon }}</div>
+    <div class="job-info">
+      <div class="flex justify-between items-start">
+        <div>
+          <div class="job-title">{{ j.title }}</div>
+          <div class="job-company">{{ j.company }} · {{ j.location }}</div>
+        </div>
+        <span class="badge badge-blue">{{ j.salary }}</span>
+      </div>
+      <div class="job-tags mt-2">
+        <span class="job-tag" *ngFor="let tag of j.tags">{{ tag }}</span>
+        <span class="job-tag type-tag">{{ j.type }}</span>
+      </div>
+    </div>
+    <div class="job-actions">
+      <button class="btn btn-primary btn-sm" (click)="apply(j)" [disabled]="j.applied">
+        {{ j.applied ? '✓ Applied' : 'Apply' }}
+      </button>
+      <button class="btn btn-sm" [class.btn-outline]="!j.saved" [class.btn-success]="j.saved" (click)="save(j)">
+        {{ j.saved ? '📌' : '🔖' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="error-page">
+  <div class="error-illustration">🔭</div>
+  <div class="error-code">404</div>
+  <div class="error-title">Page Not Found</div>
+  <div class="error-sub">
+    Oops! The page you're looking for doesn't exist or has been moved.
+    Let's get you back on track.
+  </div>
+  <div class="error-actions">
+    <button class="btn btn-primary btn-lg" (click)="go('/dashboard')">🏠 Back to Dashboard</button>
+    <button class="btn btn-ghost btn-lg" (click)="go('/jobs')">💼 Browse Jobs</button>
+  </div>
+
+  <!-- Suggestion links -->
+  <div class="error-links">
+    <div class="error-links-title">You might be looking for:</div>
+    <div class="error-link-row">
+      <a (click)="go('/resume')"       class="error-link">📄 My Resume</a>
+      <a (click)="go('/cover-letter')" class="error-link">✉️ Cover Letter</a>
+      <a (click)="go('/feed')"         class="error-link">📡 Community Feed</a>
+      <a (click)="go('/messages')"     class="error-link">💬 Messages</a>
+    </div>
+  </div>
+</div>

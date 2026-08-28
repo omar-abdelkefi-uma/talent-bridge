@@ -1,0 +1,15 @@
+.letter-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #374151;
+  white-space: pre-wrap;
+  min-height: 400px;
+  max-height: 500px;
+  overflow-y: auto;
+  font-family: 'Inter', sans-serif;
+  &.empty { color: var(--muted); font-style: italic; }
+}
